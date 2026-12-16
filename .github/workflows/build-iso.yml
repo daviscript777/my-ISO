@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     container:
-      image: public.ecr.aws/docker/library/debian:brookworm
+      image: public.ecr.aws/docker/library/debian:bookworm
       options: --privileged
     env:
       BOOT_EXTRA: ${{ inputs.boot_extra || 'nomodeset' }}
