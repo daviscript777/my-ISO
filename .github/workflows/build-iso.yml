@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Compilar
-        run: ./build.sh
+        run: bash ./build.sh
 
       - name: Enviar ISO como artefato
         uses: actions/upload-artifact@v4
