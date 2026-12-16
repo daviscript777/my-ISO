@@ -1,6 +1,10 @@
 #!/bin/sh
-# Botoes das janelas a esquerda e tema Davi
+# Copia a configuracao da area de trabalho e ajusta as janelas.
+# Os arquivos ficam sem ponto no nome porque o envio ao GitHub perdia pastas ocultas.
 set -e
-D=/etc/skel/.config/openbox
-cp /etc/xdg/openbox/rc.xml $D/rc.xml
-sed -i 's|<titleLayout>.*</titleLayout>|<titleLayout>CIMLN</titleLayout>|; /<theme>/,/<\/theme>/ s|<name>.*</name>|<name>Davi</name>|' $D/rc.xml
+D=/etc/skel/.config
+mkdir -p $D/openbox
+cp -r /usr/share/davi/skel/config/. $D/
+cp /usr/share/davi/skel/gtkrc-2.0 /etc/skel/.gtkrc-2.0
+cp /etc/xdg/openbox/rc.xml $D/openbox/rc.xml
+sed -i 's|<titleLayout>.*</titleLayout>|<titleLayout>CIMLN</titleLayout>|; /<theme>/,/<\/theme>/ s|<name>.*</name>|<name>Davi</name>|' $D/openbox/rc.xml

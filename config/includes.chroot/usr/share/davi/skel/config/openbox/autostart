@@ -1,0 +1,6 @@
+feh --no-fehbg --bg-fill /usr/share/davi/wallpaper.png &
+tint2 &
+tint2 -c "$HOME/.config/tint2/dock.tint2rc" &
+nm-applet &
+volumeicon &
+lxpolkit &

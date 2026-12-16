@@ -82,5 +82,6 @@ os-prober
 
 # ---- So para montar o tema (removidos no fim do build) ----
 git
+ca-certificates
 sassc
 libglib2.0-dev-bin

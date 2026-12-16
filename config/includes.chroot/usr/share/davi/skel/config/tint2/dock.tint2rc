@@ -1,0 +1,26 @@
+rounded = 14
+border_width = 0
+background_color = #20222c 100
+border_color = #000000 0
+
+panel_items = L
+panel_position = bottom center horizontal
+panel_size = 300 60
+panel_shrink = 1
+panel_margin = 0 8
+panel_padding = 10 6 12
+panel_dock = 0
+panel_layer = top
+panel_background_id = 1
+wm_menu = 1
+strut_policy = follow_size
+
+launcher_padding = 2 2 12
+launcher_icon_size = 44
+launcher_background_id = 0
+launcher_tooltip = 1
+launcher_item_app = /usr/share/applications/firefox-esr.desktop
+launcher_item_app = /usr/share/applications/pcmanfm.desktop
+launcher_item_app = /usr/share/applications/lxterminal.desktop
+launcher_item_app = /usr/share/applications/org.xfce.mousepad.desktop
+launcher_item_app = /usr/share/applications/install-debian.desktop

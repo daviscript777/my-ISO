@@ -1,0 +1,2 @@
+configuration { display-drun: "Buscar"; icon-theme: "WhiteSur-dark"; font: "Inter 11"; }
+@theme "Arc-Dark"
