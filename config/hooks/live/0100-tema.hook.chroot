@@ -1,0 +1,13 @@
+#!/bin/bash
+# Instala o tema WhiteSur (visual estilo macOS). Se falhar, a ISO sai mesmo assim.
+cd /tmp
+git clone --depth=1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git  || true
+git clone --depth=1 https://github.com/vinceliuice/WhiteSur-icon-theme.git || true
+
+( cd WhiteSur-gtk-theme  && ./install.sh -d /usr/share/themes -c Dark ) || echo "AVISO: tema GTK falhou"
+( cd WhiteSur-icon-theme && ./install.sh -d /usr/share/icons )          || echo "AVISO: icones falharam"
+
+rm -rf /tmp/WhiteSur-*
+apt-get purge -y --auto-remove git sassc libglib2.0-dev-bin || true
+apt-get clean
+exit 0

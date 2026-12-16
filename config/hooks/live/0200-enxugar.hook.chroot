@@ -1,0 +1,9 @@
+#!/bin/bash
+# Desliga o que nao precisa e limpa espaco.
+for t in apt-daily.timer apt-daily-upgrade.timer man-db.timer e2scrub_all.timer; do
+  systemctl disable "$t" 2>/dev/null || true
+done
+systemctl enable zramswap.service 2>/dev/null || true
+
+rm -rf /usr/share/man/* /usr/share/info/* /var/cache/apt/*.bin
+exit 0
