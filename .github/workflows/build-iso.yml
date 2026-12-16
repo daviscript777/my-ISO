@@ -33,12 +33,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Compilar
-        run: bash ./build.sh
+        run: ./build.sh
 
       - name: Enviar ISO como artefato
         uses: actions/upload-artifact@v4
         with:
-          name: brisa-lite-iso
+          name: davi-iso
           path: out/*
           retention-days: 14
 
