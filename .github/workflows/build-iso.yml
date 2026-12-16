@@ -1,0 +1,49 @@
+name: Compilar ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      boot_extra:
+        description: "Parâmetros extras de boot (ex.: nomodeset noapic irqpoll)"
+        default: "nomodeset"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:bookworm
+      options: --privileged
+    env:
+      BOOT_EXTRA: ${{ inputs.boot_extra || 'nomodeset' }}
+    steps:
+      - name: Instalar ferramentas
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            live-build debootstrap squashfs-tools xorriso mtools dosfstools cpio \
+            syslinux syslinux-common syslinux-utils isolinux \
+            grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin \
+            git ca-certificates curl
+
+      - uses: actions/checkout@v4
+
+      - name: Compilar
+        run: ./build.sh
+
+      - name: Enviar ISO como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: brisa-lite-iso
+          path: out/*
+          retention-days: 14
+
+      - name: Publicar release (somente em tags)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
