@@ -1,15 +1,6 @@
-
 #!/bin/sh
 # Botoes das janelas a esquerda e tema Davi
 set -e
-
 D=/etc/skel/.config/openbox
-
-# Criar a pasta de configuracao
-mkdir -p "$D"
-
-# Copiar configuracao do Openbox
-cp /etc/xdg/openbox/rc.xml "$D/rc.xml"
-
-# Configurar botoes das janelas
-sed -i 's|<titleLayout>.*</titleLayout>|<titleLayout>CIMLN</titleLayout>|' "$D/rc.xml"
+cp /etc/xdg/openbox/rc.xml $D/rc.xml
+sed -i 's|<titleLayout>.*</titleLayout>|<titleLayout>CIMLN</titleLayout>|; /<theme>/,/<\/theme>/ s|<name>.*</name>|<name>Davi</name>|' $D/rc.xml

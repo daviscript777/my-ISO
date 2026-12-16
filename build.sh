@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # o upload pelo site do GitHub perde a permissão de execução
-chmod +x auto/* config/hooks/live/*.chroot
+chmod +x auto/* config/hooks/live/*
 
 export BOOT_EXTRA="${BOOT_EXTRA:-nomodeset}"
 

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Troca o menu grafico do GRUB por um menu simples em texto.
+# Roda dentro da pasta "binary" da ISO.
+set -e
+K=$(ls live/vmlinuz* | head -n1)
+I=$(ls live/initrd* | head -n1)
+BASE="boot=live components nomodeset locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo username=user hostname=davi"
+cat > boot/grub/grub.cfg <<EOF
+set default=0
+set timeout=10
+terminal_input console
+terminal_output console
+
+menuentry "Davi" {
+  linux /$K $BASE
+  initrd /$I
+}
+menuentry "Davi (modo de seguranca)" {
+  linux /$K $BASE noapic nolapic acpi=off
+  initrd /$I
+}
+EOF
