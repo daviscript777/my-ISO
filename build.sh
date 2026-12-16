@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila a ISO do Brisa Lite (precisa de root e do pacote live-build).
+# Compila a ISO do Davi (precisa de root e do pacote live-build).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -13,7 +13,7 @@ lb config
 lb build
 
 mkdir -p out
-ISO="out/brisa-lite-$(date +%Y%m%d).iso"
+ISO="out/davi-$(date +%Y%m%d).iso"
 mv live-image-amd64.hybrid.iso "$ISO"
 ( cd out && sha256sum "$(basename "$ISO")" > "$(basename "$ISO").sha256" )
 ls -lh out

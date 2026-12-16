@@ -1,0 +1,86 @@
+# ---- Sistema / rede ----
+sudo
+user-setup
+locales
+keyboard-configuration
+console-setup
+network-manager
+network-manager-gnome
+wpasupplicant
+iw
+rfkill
+dbus-x11
+udisks2
+gvfs
+ntfs-3g
+exfatprogs
+dosfstools
+zram-tools
+curl
+wget
+
+# ---- Firmware (wifi, etc.) ----
+firmware-linux-free
+firmware-misc-nonfree
+firmware-realtek
+firmware-atheros
+firmware-iwlwifi
+firmware-brcm80211
+firmware-ralink
+
+# ---- Video (modo seguro + Intel via modesetting) ----
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+x11-xserver-utils
+xinit
+libgl1-mesa-dri
+
+# ---- Desktop leve ----
+lightdm
+lightdm-gtk-greeter
+openbox
+obconf
+lxappearance
+tint2
+rofi
+feh
+librsvg2-common
+gnome-themes-extra
+gtk2-engines-murrine
+pcmanfm
+lxterminal
+mousepad
+xarchiver
+policykit-1
+lxpolkit
+libgtk-3-bin
+adwaita-icon-theme
+xdg-utils
+xdg-user-dirs
+fonts-inter
+fonts-dejavu-core
+
+# ---- Audio ----
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+volumeicon-alsa
+pavucontrol
+
+# ---- Navegador (atualiza via apt) ----
+firefox-esr
+firefox-esr-l10n-pt-br
+
+# ---- Instalador ----
+calamares
+calamares-settings-debian
+os-prober
+
+# ---- So para montar o tema (removidos no fim do build) ----
+git
+sassc
+libglib2.0-dev-bin

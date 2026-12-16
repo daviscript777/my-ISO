@@ -1,0 +1,6 @@
+#!/bin/sh
+# Botoes das janelas a esquerda e tema Davi
+set -e
+D=/etc/skel/.config/openbox
+cp /etc/xdg/openbox/rc.xml $D/rc.xml
+sed -i 's|<titleLayout>.*</titleLayout>|<titleLayout>CIMLN</titleLayout>|; /<theme>/,/<\/theme>/ s|<name>.*</name>|<name>Davi</name>|' $D/rc.xml

@@ -1,15 +1,15 @@
-# Brisa Lite
+# Davi
 
 Sistema Linux ultraleve (Debian 12, 64 bits) com visual estilo macOS, feito para notebooks muito antigos (ex.: Atom 1,8 GHz, 4 GB de RAM).
 
-Inclui: Openbox + tint2 (barra no topo) + Plank (dock), tema WhiteSur, Firefox ESR, zram, instalador Calamares e firmware de wifi. Sem compositor, sem Bluetooth, sem impressão.
+Inclui: Openbox + tint2 (barra no topo e dock), tema WhiteSur, Firefox ESR, zram, instalador Calamares e firmware de wifi. Sem compositor, sem Bluetooth, sem impressão.
 
 ## Como compilar no GitHub
 
 1. Crie um repositório e envie **todos** estes arquivos (inclusive a pasta oculta `.github`).
    Pelo terminal: `git init && git add -A && git commit -m "ISO" && git remote add origin <URL> && git push -u origin main`
 2. Abra a aba **Actions**, escolha **Compilar ISO** e clique em **Run workflow**.
-3. Leva uns 15 a 25 minutos. Baixe a ISO em **Artifacts** (`brisa-lite-iso`).
+3. Leva uns 15 a 25 minutos. Baixe a ISO em **Artifacts** (`davi-iso`).
 4. Para gerar uma versão fixa (Release), crie uma tag: `git tag v1 && git push --tags`.
 
 ## Boot em máquinas problemáticas
@@ -25,13 +25,13 @@ Se travar mesmo assim, teste a RAM antes com o **Memtest86+** (ISO separada), po
 
 ## Gravar e testar
 
-- Teste antes: `qemu-system-x86_64 -m 1024 -cdrom brisa-lite-AAAAMMDD.iso`
-- Grave no pendrive com Balena Etcher ou `sudo dd if=brisa-lite-*.iso of=/dev/sdX bs=4M status=progress`
+- Teste antes: `qemu-system-x86_64 -m 1024 -cdrom davi-AAAAMMDD.iso`
+- Grave no pendrive com Balena Etcher ou `sudo dd if=davi-*.iso of=/dev/sdX bs=4M status=progress`
 - Usuário do modo live: `user` (senha `live`).
 
 ## Personalizar
 
-- Pacotes: `config/package-lists/brisa.list.chroot`
+- Pacotes: `config/package-lists/davi.list.chroot`
 - Visual/atalhos: `config/includes.chroot/etc/skel/`
 - Parâmetros da ISO: `auto/config`
 

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Reiniciar o computador
+Icon=system-reboot
+Exec=systemctl reboot
+Categories=System;

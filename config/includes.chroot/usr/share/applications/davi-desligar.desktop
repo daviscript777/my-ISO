@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Desligar o computador
+Icon=system-shutdown
+Exec=systemctl poweroff
+Categories=System;

@@ -7,6 +7,7 @@ lb config noauto \
     --architectures amd64 \
     --linux-flavours amd64 \
     --binary-images iso-hybrid \
+    --bootloaders "grub-pc grub-efi" \
     --archive-areas "main contrib non-free-firmware" \
     --apt-recommends false \
     --firmware-chroot true \
@@ -16,8 +17,8 @@ lb config noauto \
     --win32-loader false \
     --debian-installer none \
     --chroot-squashfs-compression-type gzip \
-    --iso-application "Brisa Lite" \
-    --iso-volume "BRISA_LITE" \
-    --iso-publisher "Brisa" \
-    --bootappend-live "boot=live components quiet ${BOOT_EXTRA} locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo username=user hostname=brisa" \
+    --iso-application "Davi" \
+    --iso-volume "DAVI" \
+    --iso-publisher "Davi" \
+    --bootappend-live "boot=live components quiet ${BOOT_EXTRA} locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo username=user hostname=davi" \
     "${@}"

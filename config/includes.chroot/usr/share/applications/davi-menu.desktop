@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Aplicativos
+Icon=view-app-grid-symbolic
+Exec=rofi -show drun -show-icons
+Categories=System;
